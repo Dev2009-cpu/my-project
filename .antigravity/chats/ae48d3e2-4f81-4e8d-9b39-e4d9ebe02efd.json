@@ -3,6 +3,31 @@
   "name": "4/0Abco6Ukz5f-MiWPKHTZqUMkrUiPhngPH9WYmEVkMamAnUJI3IKlUO0ujmyaLp2VM8CnM3w",
   "createdAt": "2026-12-23T04:54:04.800Z",
   "filename": "ae48d3e2-4f81-4e8d-9b39-e4d9ebe02efd.json",
-  "geminiStarted": false,
-  "messages": []
+  "geminiStarted": true,
+  "messages": [
+    {
+      "id": "8b627e21-cc24-4258-8aa3-5ae8e6c71567",
+      "role": "user",
+      "content": "hii",
+      "status": "pending",
+      "model": "gemini-helium-medium",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-12-23T05:00:04.217Z",
+      "sender": "ios",
+      "is_cancelled": false
+    },
+    {
+      "id": "f4653927-4fd3-4b3f-b413-b102f34b8498",
+      "role": "agent",
+      "content": "Hey! How can I help you with your project today?",
+      "status": "completed",
+      "model": "gemini-helium-medium",
+      "client_type": "gemini-bridge",
+      "parent_message_id": "8b627e21-cc24-4258-8aa3-5ae8e6c71567",
+      "created_at": "2026-12-23T05:00:07.478Z",
+      "sender": "macOS",
+      "is_cancelled": false
+    }
+  ]
 }
