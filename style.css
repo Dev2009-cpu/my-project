@@ -1,0 +1,203 @@
+:root {
+  --bg-a: #161426;
+  --bg-b: #241b35;
+  --card: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.12);
+  --text: #f7f4f0;
+  --muted: rgba(247, 244, 240, 0.68);
+  --accent: #ff9c6e;
+  --accent-2: #ffd479;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at 20% 15%, #34254a 0%, var(--bg-b) 35%, var(--bg-a) 100%);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.stage {
+  width: 100%;
+  max-width: 1040px;
+}
+
+.player {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 14px;
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.08) inset;
+  backdrop-filter: blur(16px);
+}
+
+.screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #141730;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 4px 4px 2px;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+}
+
+.timeline-wrap {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 0 4px;
+}
+
+#timeline {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1 1 auto;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  outline: none;
+  cursor: pointer;
+}
+
+#timeline::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+  border: 2px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease;
+}
+
+#timeline::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+#timeline::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+  border: 2px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.time-label {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.export-btn {
+  height: 38px;
+  padding: 0 14px;
+  flex: 0 0 auto;
+  background: linear-gradient(135deg, rgba(255, 156, 110, 0.25), rgba(255, 212, 121, 0.18));
+  border-color: rgba(255, 198, 130, 0.38);
+}
+
+.export-btn:hover {
+  background: linear-gradient(135deg, rgba(255, 156, 110, 0.36), rgba(255, 212, 121, 0.28));
+  border-color: rgba(255, 212, 121, 0.58);
+}
+
+.export-btn.recording {
+  background: rgba(235, 76, 96, 0.3);
+  border-color: rgba(255, 120, 135, 0.7);
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 12px;
+  }
+
+  .player {
+    padding: 10px;
+    border-radius: 16px;
+  }
+
+  .controls {
+    flex-wrap: wrap;
+  }
+
+  .timeline-wrap {
+    order: -1;
+    flex-basis: 100%;
+    padding: 0;
+  }
+
+  .export-btn {
+    margin-left: auto;
+  }
+}
